@@ -3,7 +3,7 @@ import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { PageTransition } from "@/components/PageTransition";
-import { MagneticCursor } from "@/components/MagneticCursor";
+import { FloatingWidgets } from "@/components/widgets/FloatingWidgets";
 import Link from "next/link";
 
 const spaceGrotesk = Space_Grotesk({
@@ -31,8 +31,7 @@ export default function RootLayout({
           }
         `}} />
       </head>
-      <body className={`${spaceGrotesk.variable} antialiased bg-background text-primary`}>
-        <MagneticCursor />
+      <body className={`${spaceGrotesk.variable} antialiased bg-background text-primary overflow-x-hidden`}>
         <SmoothScroll>
           <Navbar />
           <main className="min-h-screen">
@@ -40,6 +39,7 @@ export default function RootLayout({
               {children}
             </PageTransition>
           </main>
+          <FloatingWidgets />
         </SmoothScroll>
       </body>
     </html>
@@ -49,15 +49,15 @@ export default function RootLayout({
 // Temporary Navbar component for structure
 function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 py-6 px-8 flex justify-between items-center backdrop-blur-sm bg-background/50 border-b border-border transition-all duration-300">
+    <nav className="fixed top-0 left-0 w-full z-50 py-4 px-4 md:py-6 md:px-8 flex flex-col md:flex-row justify-between items-center backdrop-blur-md bg-background/80 border-b border-border transition-all duration-300 gap-4 md:gap-0">
       <Link href="/" className="font-clash font-bold text-xl tracking-wider uppercase text-primary hover:text-aurora-cyan transition-colors">
         SKS Services
       </Link>
-      <div className="flex gap-8 text-sm font-medium text-muted">
-        <Link href="/" className="hover:text-primary transition-colors hover:glow">Home</Link>
-        <Link href="/services" className="hover:text-primary transition-colors hover:glow">Services</Link>
-        <Link href="/portfolio" className="hover:text-primary transition-colors hover:glow">Portfolio</Link>
-        <Link href="/contact" className="hover:text-primary transition-colors hover:glow">Contact</Link>
+      <div className="flex gap-4 md:gap-8 text-xs md:text-sm font-medium text-muted">
+        <Link href="/#home" className="hover:text-primary transition-colors hover:glow">Home</Link>
+        <Link href="/#services" className="hover:text-primary transition-colors hover:glow">Services</Link>
+        <Link href="/#portfolio" className="hover:text-primary transition-colors hover:glow">Portfolio</Link>
+        <Link href="/#contact" className="hover:text-primary transition-colors hover:glow">Contact</Link>
       </div>
     </nav>
   )

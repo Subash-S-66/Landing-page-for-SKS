@@ -35,20 +35,29 @@ const projects = [
   }
 ];
 
-export default function Portfolio() {
+export function Portfolio() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const selectedProject = projects.find(p => p.id === selectedId);
 
+  // Lock body scroll when modal is open
+  if (typeof document !== "undefined") {
+    if (selectedId !== null) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+  }
+
   return (
-    <div className="pt-40 pb-20 px-8 min-h-screen max-w-7xl mx-auto relative">
+    <section id="portfolio" className="pt-32 pb-20 px-4 md:px-8 min-h-screen max-w-7xl mx-auto relative z-10">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="mb-16"
       >
-        <h1 className="font-clash text-5xl md:text-7xl font-bold mb-6">Selected Works</h1>
+        <h1 className="font-clash text-4xl md:text-7xl font-bold mb-6">Selected Works</h1>
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -87,12 +96,12 @@ export default function Portfolio() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-background/90 backdrop-blur-md"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-background/90 backdrop-blur-md overflow-y-auto"
             onClick={() => setSelectedId(null)}
           >
             <motion.div
               layoutId={`project-${selectedId}`}
-              className="relative w-full max-w-4xl bg-surface border border-border rounded-2xl overflow-hidden shadow-2xl"
+              className="relative w-full max-w-4xl bg-surface border border-border rounded-2xl overflow-hidden shadow-2xl my-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -111,9 +120,9 @@ export default function Portfolio() {
                  </div>
               </div>
 
-              <div className="p-8 md:p-12">
+              <div className="p-6 md:p-12">
                 <p className="text-sm font-medium text-muted mb-4 uppercase tracking-wider">{selectedProject.category}</p>
-                <h2 className="font-clash text-4xl md:text-5xl font-bold mb-6">{selectedProject.title}</h2>
+                <h2 className="font-clash text-3xl md:text-5xl font-bold mb-6">{selectedProject.title}</h2>
                 <p className="text-lg text-muted max-w-2xl leading-relaxed mb-8">
                   A high-end cinematic experience tailored specifically for the {selectedProject.category.toLowerCase()} sector.
                   Leveraging cutting-edge web technologies to deliver smooth performance, intuitive user experience, and visually striking aesthetics.
@@ -127,6 +136,6 @@ export default function Portfolio() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </section>
   );
 }

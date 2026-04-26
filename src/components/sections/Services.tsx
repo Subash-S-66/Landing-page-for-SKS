@@ -76,16 +76,16 @@ function ServiceCard({ service }: { service: typeof services[0] }) {
   );
 }
 
-export default function Services() {
+export function Services() {
   return (
-    <div className="pt-40 pb-20 px-8 min-h-screen max-w-7xl mx-auto">
+    <section id="services" className="pt-32 pb-20 px-4 md:px-8 min-h-screen max-w-7xl mx-auto relative z-10">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="mb-20"
       >
-        <h1 className="font-clash text-5xl md:text-7xl font-bold mb-6">Our Expertise</h1>
+        <h1 className="font-clash text-4xl md:text-7xl font-bold mb-6">Our Expertise</h1>
         <p className="text-xl text-muted max-w-2xl">
           We don&apos;t just build software. We engineer premium digital experiences that elevate your brand and scale your business.
         </p>
@@ -103,6 +103,6 @@ export default function Services() {
           </motion.div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
