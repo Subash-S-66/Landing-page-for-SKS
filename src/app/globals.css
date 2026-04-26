@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-primary font-space antialiased selection:bg-aurora-violet/30 selection:text-white overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .glassmorphism {
+    @apply bg-glass backdrop-blur-xl border border-border;
+  }
+
+  .glow {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* Hide scrollbar for cleaner look while using Lenis */
+::-webkit-scrollbar {
+  display: none;
+}
+html {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
